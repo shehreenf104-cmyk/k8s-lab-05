@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: web05
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: web05
+
+  template:
+    metadata:
+      labels:
+        app: web05
+
+    spec:
+      containers:
+        - name: web
+          image: myweb:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 80
